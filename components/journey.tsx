@@ -58,7 +58,7 @@ export function Journey() {
                   onClick={() => setOpen(expanded ? "" : entry.id)}
                 >
                   <span className="journey-date">{entry.period}</span>
-                  <span>
+                  <span className="journey-copy">
                     <span className="journey-title">{entry.title}</span>
                     <span className="journey-role">{entry.role}</span>
                   </span>

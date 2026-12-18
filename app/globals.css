@@ -947,9 +947,15 @@ img {
 .journey-toggle {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 20px;
-  gap: 12px 16px;
+  grid-template-areas:
+    "date chevron"
+    "copy copy";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 8px;
   width: 100%;
-  padding: 22px 0;
+  min-height: 44px;
+  padding: 18px 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -958,11 +964,18 @@ img {
 }
 
 .journey-date {
+  grid-area: date;
   font-family: var(--font-azeret), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
+  line-height: 1.4;
   color: var(--muted);
+}
+
+.journey-copy {
+  grid-area: copy;
+  min-width: 0;
 }
 
 .journey-row[data-active="true"] .journey-date {
@@ -998,7 +1011,8 @@ img {
 }
 
 .chevron {
-  margin-top: 2px;
+  grid-area: chevron;
+  justify-self: end;
   color: var(--muted);
   transition: transform 150ms ease;
 }
@@ -1010,7 +1024,10 @@ img {
 @media (min-width: 768px) {
   .journey-toggle {
     grid-template-columns: 180px minmax(0, 1fr) 20px;
+    grid-template-areas: "date copy chevron";
     align-items: baseline;
+    column-gap: 24px;
+    row-gap: 0;
     padding: 28px 0;
   }
 
