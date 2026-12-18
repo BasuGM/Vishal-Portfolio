@@ -1,13 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { expertise } from "@/content/expertise";
 
 export function Expertise() {
   const [active, setActive] = useState(expertise[0]?.id ?? "sap");
   const baseId = useId();
   const current = expertise.find((group) => group.id === active) ?? expertise[0];
+
+  useEffect(() => {
+    const tab = document.getElementById(`${baseId}-${active}`);
+    const list = tab?.parentElement;
+    if (!tab || !list) return;
+    const tabBox = tab.getBoundingClientRect();
+    const listBox = list.getBoundingClientRect();
+    if (tabBox.left < listBox.left - 1 || tabBox.right > listBox.right + 1) {
+      tab.scrollIntoView({ inline: "nearest", block: "nearest" });
+    }
+  }, [active, baseId]);
 
   function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     const ids = expertise.map((group) => group.id);

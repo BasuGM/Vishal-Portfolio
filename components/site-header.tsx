@@ -25,7 +25,8 @@ export function SiteHeader() {
     const update = () => {
       frame = 0;
       setScrolled(window.scrollY > 8);
-      const line = window.scrollY + 96;
+      // Scroll padding and scroll margin park a section about 160px down.
+      const line = window.scrollY + 176;
       let current = "";
       for (const id of sectionIds) {
         const node = document.getElementById(id);
@@ -125,6 +126,7 @@ export function SiteHeader() {
                 key={item.id}
                 className="menu-link"
                 href={hrefFor(item.id)}
+                data-active={active === item.id ? "true" : "false"}
                 onClick={closeMenu}
               >
                 <span className="nav-num">{item.number}</span>
