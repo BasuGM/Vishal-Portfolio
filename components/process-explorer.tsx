@@ -64,11 +64,13 @@ export function ProcessExplorer() {
   if (!stage) return null;
 
   return (
-    <section id="process" className="section anchor">
+    <section id="process" className="section anchor" data-reveal="">
       <div className="container">
         <div className="process-head">
-          <h2 className="section-title">Production flow</h2>
-          <div className="process-controls">
+          <h2 className="section-title rise rise-sm" style={{ ["--i" as string]: 0 }}>
+            Production flow
+          </h2>
+          <div className="process-controls rise rise-sm" style={{ ["--i" as string]: 1 }}>
             <button className="control" type="button" onClick={() => go(index - 1)} disabled={index === 0}>
               Previous
             </button>
@@ -80,9 +82,13 @@ export function ProcessExplorer() {
             </button>
           </div>
         </div>
-        <p className="lede">Six steps in one production run. Playback stays off until you start it.</p>
-        <p className="process-note">{illustrativeOrder.disclaimer}</p>
-        <div className="process-columns">
+        <p className="lede rise rise-sm" style={{ ["--i" as string]: 2 }}>
+          Six steps in one production run. Playback stays off until you start it.
+        </p>
+        <p className="process-note rise rise-sm" style={{ ["--i" as string]: 2 }}>
+          {illustrativeOrder.disclaimer}
+        </p>
+        <div className="process-columns rise rise-sm" style={{ ["--i" as string]: 3 }}>
           <div className="process-panel">
             <div className="order-ticket">
               <p className="kicker">Illustrative order</p>

@@ -6,8 +6,8 @@ import { site } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="site-footer anchor">
-      <div className="container">
+    <footer id="contact" className="site-footer anchor" data-reveal="">
+      <div className="container rise rise-sm">
         <h2 className="footer-title">Let’s connect.</h2>
         <div className="footer-links">
           <a className="text-link" href={site.linkedin} target="_blank" rel="noreferrer noopener">

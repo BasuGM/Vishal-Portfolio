@@ -9,13 +9,13 @@ export function SelectedWork() {
   if (!feature) return null;
 
   return (
-    <section id="work" className="work anchor">
+    <section id="work" className="work anchor" data-reveal="">
       <div className="container">
         <h2 className="sr-only">Selected work</h2>
-        <WorkModule study={feature} priority />
+        <WorkModule study={feature} priority index={0} />
         <div className="work-grid">
-          {rest.map((study) => (
-            <WorkModule key={study.slug} study={study} />
+          {rest.map((study, index) => (
+            <WorkModule key={study.slug} study={study} index={index + 1} />
           ))}
         </div>
       </div>
@@ -26,12 +26,18 @@ export function SelectedWork() {
 function WorkModule({
   study,
   priority = false,
+  index = 0,
 }: {
   study: (typeof studies)[number];
   priority?: boolean;
+  index?: number;
 }) {
   return (
-    <Link href={`/work/${study.slug}`} className={`work-module work-${study.layout}`}>
+    <Link
+      href={`/work/${study.slug}`}
+      className={`work-module work-${study.layout}`}
+      style={{ ["--i" as string]: index }}
+    >
       <MediaFrame
         src={study.image}
         alt={study.imageAlt}

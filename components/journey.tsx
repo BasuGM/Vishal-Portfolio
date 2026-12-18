@@ -37,17 +37,20 @@ export function Journey() {
   }, []);
 
   return (
-    <section id="journey" className="section anchor">
+    <section id="journey" className="section anchor" data-reveal="" style={{ ["--stagger" as string]: "120ms" }}>
       <div className="container">
-        <h2 className="section-title">Experience</h2>
+        <h2 className="section-title rise" style={{ ["--i" as string]: 0 }}>
+          Experience
+        </h2>
         <div className="rule-list" style={{ marginTop: 28 }}>
-          {journey.map((entry) => {
+          {journey.map((entry, index) => {
             const expanded = open === entry.id;
             return (
               <article
                 key={entry.id}
                 className="journey-row"
                 data-journey={entry.id}
+                style={{ ["--i" as string]: index + 1 }}
                 data-active={active === entry.id ? "true" : "false"}
                 data-open={expanded ? "true" : "false"}
               >

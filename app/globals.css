@@ -42,6 +42,12 @@
   --pair-gap: 24px;
   --header-h: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-precise: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 500ms;
+  --duration-slow: 700ms;
+  --rise: 24px;
+  --rise-sm: 16px;
+  --stagger: 100ms;
   --radius-media: 18px;
   --radius-panel: 12px;
   --radius-control: 6px;
@@ -499,21 +505,32 @@ img {
   }
 }
 
+/* Hero. Plays on load, not on scroll. The label stays put. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-word {
-    animation: hero-rise 560ms var(--ease) both;
-    animation-delay: calc(var(--d) * 40ms);
+  .hero-title {
+    animation: hero-rise var(--duration-slow) var(--ease) both;
   }
 
   .hero-follow {
-    animation: fade-in 480ms var(--ease) 180ms both;
+    animation: hero-follow var(--duration-base) var(--ease) 150ms both;
   }
 }
 
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-follow {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -1550,6 +1567,139 @@ img {
   margin-top: 24px;
 }
 
+/*
+  Scroll entrances.
+  html.js is set before paint. Hidden states apply only then, and only when
+  motion is allowed, so a no-JS or reduced-motion visit stays fully visible.
+  .is-visible is added once by the Intersection Observer.
+  --i on a child delays it by --i * --stagger. Sections set --stagger when
+  they need a step other than 100ms. Last delays stay within 700ms.
+*/
+
+.rise-sm {
+  --enter-distance: var(--rise-sm);
+}
+
+.rise-slow {
+  --enter-duration: 650ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal]:not(.is-visible) .rise {
+    opacity: 0;
+    transform: translateY(var(--enter-distance, var(--rise)));
+  }
+
+  html.js [data-reveal].is-visible .rise {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--enter-duration, var(--duration-base)) var(--ease),
+      transform var(--enter-duration, var(--duration-base)) var(--ease);
+    transition-delay: calc(var(--enter-delay, 0ms) + var(--i, 0) * var(--stagger));
+  }
+
+  /* Selected Work. The number settles, then the photograph and text rise. */
+  html.js #work:not(.is-visible) .work-kicker {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  html.js #work.is-visible .work-kicker {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 400ms var(--ease),
+      transform 400ms var(--ease);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  html.js #work:not(.is-visible) .work-media,
+  html.js #work:not(.is-visible) .work-copy,
+  html.js #work:not(.is-visible) .work-meta {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  html.js #work.is-visible .work-media,
+  html.js #work.is-visible .work-copy,
+  html.js #work.is-visible .work-meta {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-base) var(--ease),
+      transform var(--duration-base) var(--ease);
+    transition-delay: calc(var(--i, 0) * var(--stagger) + 80ms);
+  }
+
+  /* Earlier Work and Learning use .rise on each row. The year fades with its row and does not scale. */
+
+  /* Experience. Date, then role. Chevron fades with the role and keeps its own rotate. */
+  html.js #journey:not(.is-visible) .journey-date {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+
+  html.js #journey.is-visible .journey-date {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 400ms var(--ease),
+      transform 400ms var(--ease);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  html.js #journey:not(.is-visible) .journey-copy {
+    opacity: 0;
+    transform: translateY(var(--rise-sm));
+  }
+
+  html.js #journey.is-visible .journey-copy {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-base) var(--ease),
+      transform var(--duration-base) var(--ease);
+    transition-delay: calc(var(--i, 0) * var(--stagger) + 80ms);
+  }
+
+  html.js #journey:not(.is-visible) .chevron {
+    opacity: 0;
+  }
+
+  html.js #journey.is-visible .chevron {
+    opacity: 1;
+    transition:
+      opacity var(--duration-base) var(--ease),
+      transform 150ms ease;
+    transition-delay: calc(var(--i, 0) * var(--stagger) + 80ms), 0s;
+  }
+
+  /* Experience timeline rule, desktop only. Drawn in the gap after the date column. */
+  @media (min-width: 768px) {
+    html.js #journey .rule-list {
+      position: relative;
+    }
+
+    html.js #journey .rule-list::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 180px;
+      width: 1px;
+      background: var(--line);
+      transform: scaleY(0);
+      transform-origin: top center;
+    }
+
+    html.js #journey.is-visible .rule-list::before {
+      transform: scaleY(1);
+      transition: transform var(--duration-slow) var(--ease);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1603,5 +1753,19 @@ img {
 
   a {
     text-decoration: none !important;
+  }
+
+  html.js [data-reveal] .rise,
+  html.js #work .work-kicker,
+  html.js #work .work-media,
+  html.js #work .work-copy,
+  html.js #work .work-meta,
+  html.js #journey .journey-date,
+  html.js #journey .journey-copy,
+  html.js #journey .chevron,
+  html.js #journey .rule-list::before {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }

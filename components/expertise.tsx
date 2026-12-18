@@ -25,10 +25,18 @@ export function Expertise() {
   if (!current) return null;
 
   return (
-    <section id="expertise" className="section anchor">
+    <section id="expertise" className="section anchor" data-reveal="">
       <div className="container">
-        <h2 className="section-title">Expertise</h2>
-        <div className="tablist" role="tablist" aria-label="Expertise" onKeyDown={onKeyDown}>
+        <h2 className="section-title rise" style={{ ["--i" as string]: 0 }}>
+          Expertise
+        </h2>
+        <div
+          className="tablist rise"
+          role="tablist"
+          aria-label="Expertise"
+          onKeyDown={onKeyDown}
+          style={{ ["--i" as string]: 1 }}
+        >
           {expertise.map((group) => {
             const selected = group.id === current.id;
             return (
@@ -49,8 +57,9 @@ export function Expertise() {
           })}
         </div>
         <div
-          className="tab-panel"
+          className="tab-panel rise rise-sm"
           role="tabpanel"
+          style={{ ["--i" as string]: 2 }}
           id={`${baseId}-${current.id}-panel`}
           aria-labelledby={`${baseId}-${current.id}`}
         >
